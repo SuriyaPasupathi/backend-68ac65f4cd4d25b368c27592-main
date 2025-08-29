@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: lead-gen-api
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      # The DATABASE_URL must point to the path inside the container where the volume is mounted
+      DATABASE_URL: /app/data/development.sqlite
+    volumes:
+      # Mount a named volume to persist the SQLite database file
+      - app_data:/app/data
+
+# Define the named volume for data persistence
+volumes:
+  app_data:
